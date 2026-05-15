@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connectbuy | Onepager para inversionistas</title>
+  <style>
+    :root {
+      --magenta: #d6007f;
+      --magenta-dark: #97005f;
+      --magenta-soft: #fde7f3;
+      --ink: #171824;
+      --text: #30323d;
+      --muted: #6f7280;
+      --line: #e8e9ef;
+      --paper: #faf8fb;
+      --white: #ffffff;
+      --green: #1f9d78;
+      --green-soft: #e8f7f1;
+      --blue: #285d8f;
+      --blue-soft: #eaf2fb;
+      --gold: #f2b840;
+      --gold-soft: #fff4d9;
+      --shadow: 0 18px 44px rgba(23, 24, 36, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner,
+    .wrap {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 210px;
+    }
+
+    .brand-logo {
+      width: 138px;
+      height: 42px;
+      object-fit: contain;
+      object-position: left center;
+      display: none;
+    }
+
+    .brand-fallback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--magenta);
+      color: var(--white);
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(214, 0, 127, 0.22);
+    }
+
+    .brand-text {
+      display: grid;
+      gap: 1px;
+    }
+
+    .brand-text strong {
+      color: var(--ink);
+      line-height: 1.05;
+      font-size: 1.04rem;
+      letter-spacing: 0;
+    }
+
+    .brand-text span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: #555866;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      background: var(--magenta-soft);
+      color: var(--magenta-dark);
+    }
+
+    .hero {
+      background:
+        linear-gradient(120deg, rgba(151, 0, 95, 0.95), rgba(214, 0, 127, 0.90) 48%, rgba(23, 24, 36, 0.94)),
+        radial-gradient(circle at 86% 12%, rgba(242, 184, 64, 0.28), transparent 34%);
+      color: var(--white);
+      padding: 78px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(330px, 0.96fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      min-height: 32px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    h1 {
+      margin: 18px 0 18px;
+      max-width: 760px;
+      color: var(--white);
+      font-size: clamp(2.6rem, 5.4vw, 5.4rem);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      margin: 0 0 28px;
+      max-width: 720px;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 1.12rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      min-height: 44px;
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .button.primary {
+      background: var(--white);
+      color: var(--magenta-dark);
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .hero-dashboard {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-dashboard h2 {
+      margin: 0 0 16px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hero-stat {
+      min-height: 132px;
+      border-radius: 8px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-stat strong {
+      color: var(--white);
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .hero-stat span {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 0.88rem;
+    }
+
+    .mini-progress {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.20);
+      overflow: hidden;
+    }
+
+    .mini-progress i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--gold);
+    }
+
+    main {
+      padding: 46px 0 74px;
+    }
+
+    section {
+      scroll-margin-top: 108px;
+    }
+
+    .section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      gap: 10px;
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+
+    .kicker {
+      margin: 0;
+      color: var(--magenta);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1.06rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(23, 24, 36, 0.05);
+    }
+
+    .metric-card {
+      min-height: 164px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .metric-number {
+      color: var(--magenta);
+      font-size: 2.35rem;
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .trend {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      background: var(--green-soft);
+      color: #126b50;
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .trend.magenta {
+      background: var(--magenta-soft);
+      color: var(--magenta-dark);
+    }
+
+    .trend.gold {
+      background: var(--gold-soft);
+      color: #836011;
+    }
+
+    .progress-card {
+      display: grid;
+      gap: 12px;
+    }
+
+    .progress-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #edf0f5;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--magenta), var(--gold));
+    }
+
+    .impact-bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .impact-row {
+      display: grid;
+      grid-template-columns: 118px 1fr 52px;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .impact-row span:first-child {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .impact-row span:last-child {
+      color: var(--magenta-dark);
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      min-height: 56px;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: #464956;
+    }
+
+    .check-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--magenta-soft);
+      color: var(--magenta);
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .compare-card {
+      border-radius: 8px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .compare-card.before {
+      background: #f7f7fa;
+    }
+
+    .compare-card.after {
+      background: var(--magenta-soft);
+      border-color: #f7b7db;
+    }
+
+    .arrow-block {
+      display: grid;
+      place-items: center;
+      color: var(--magenta);
+      font-size: 2rem;
+      font-weight: 950;
+    }
+
+    .compare-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .tabs {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(23, 24, 36, 0.05);
+    }
+
+    .tab-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+      background: #fbfbfd;
+    }
+
+    .tab-button {
+      min-height: 58px;
+      padding: 12px 14px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: transparent;
+      color: #595c68;
+      cursor: pointer;
+      font-weight: 850;
+    }
+
+    .tab-button:last-child {
+      border-right: 0;
+    }
+
+    .tab-button[aria-selected="true"] {
+      color: var(--magenta-dark);
+      background: var(--magenta-soft);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 22px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .tab-panel p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .deck {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .deck-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+
+    .slide {
+      min-width: 100%;
+      scroll-snap-align: start;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .slide-count {
+      color: var(--magenta);
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .slide h3 {
+      margin-top: 8px;
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+    }
+
+    .slide p {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .deck-nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 20px 20px;
+    }
+
+    .deck-nav a {
+      width: 34px;
+      height: 8px;
+      border-radius: 999px;
+      background: #d9dce5;
+    }
+
+    .deck-nav a:hover {
+      background: var(--magenta);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(190px, 1fr));
+      gap: 0;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .timeline-step {
+      position: relative;
+      min-width: 190px;
+      padding: 22px 18px 18px;
+      border-top: 4px solid var(--magenta);
+      background: var(--white);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-step:first-child {
+      border-left: 1px solid var(--line);
+      border-radius: 8px 0 0 8px;
+    }
+
+    .timeline-step:last-child {
+      border-radius: 0 8px 8px 0;
+    }
+
+    .timeline-step::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 18px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 5px solid var(--magenta);
+    }
+
+    .timeline-step strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .timeline-step span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .visual-table {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 0.75fr 1fr 150px;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .table-row:last-child {
+      border-bottom: 0;
+    }
+
+    .table-row strong {
+      color: var(--ink);
+    }
+
+    .table-row span {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #eff1f6;
+      color: #555866;
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .thesis {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.42fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .thesis-main {
+      background: linear-gradient(135deg, var(--ink), #302033);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .thesis-main h2 {
+      color: var(--white);
+    }
+
+    .thesis-main p {
+      color: rgba(255, 255, 255, 0.80);
+      margin-top: 12px;
+      font-size: 1.03rem;
+    }
+
+    .contact {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      color: var(--muted);
+    }
+
+    .contact-row strong {
+      color: var(--ink);
+    }
+
+    footer {
+      padding: 24px 0 40px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 980px) {
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 0;
+        gap: 12px;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .hero-grid,
+      .slide,
+      .thesis {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4,
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .arrow-block {
+        min-height: 28px;
+        transform: rotate(90deg);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner,
+      .wrap {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 48px 0 38px;
+      }
+
+      .stat-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .tab-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-button {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .impact-row,
+      .table-row,
+      .contact-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .actions,
+      .deck-nav {
+        display: none;
+      }
+
+      body {
+        background: var(--white);
+      }
+
+      .hero {
+        padding: 28px 0;
+      }
+
+      .section {
+        break-inside: avoid;
+      }
+
+      .deck-track {
+        display: block;
+        overflow: visible;
+      }
+
+      .slide {
+        min-width: 0;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Connectbuy">
+        <img class="brand-logo" id="brandLogo" alt="Connectbuy" />
+        <span class="brand-fallback" id="brandFallback">
+          <span class="brand-mark">Cb</span>
+          <span class="brand-text">
+            <strong>Connectbuy</strong>
+            <span>Compras, medios y ventas conectadas</span>
+          </span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#oportunidad">Oportunidad</a>
+        <a href="#solucion">Solución</a>
+        <a href="#producto">Producto</a>
+        <a href="#crecimiento">Crecimiento</a>
+        <a href="#metricas">Métricas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Resumen para inversionistas</div>
+        <h1>Connectbuy convierte intención de compra en ventas medibles.</h1>
+        <p class="hero-copy">
+          Una plataforma para que marcas anuncien dentro de canales de compra y para que comercios moneticen su audiencia con campañas claras, medibles y orientadas a resultados.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#deck">Ver presentación</a>
+          <a class="button secondary" href="#metricas">Ver indicadores</a>
+        </div>
+      </div>
+
+      <aside class="hero-dashboard" aria-label="Indicadores destacados">
+        <h2>Qué ve el inversionista en 30 segundos</h2>
+        <div class="stat-grid">
+          <div class="hero-stat">
+            <strong>3</strong>
+            <span>Tendencias a favor: comercio digital, datos propios y publicidad medible.</span>
+            <span class="mini-progress"><i style="width: 86%"></i></span>
+          </div>
+          <div class="hero-stat">
+            <strong>2</strong>
+            <span>Clientes claros: marcas que venden y comercios con audiencia.</span>
+            <span class="mini-progress"><i style="width: 74%"></i></span>
+          </div>
+          <div class="hero-stat">
+            <strong>4</strong>
+            <span>Vías de ingresos: comisión, mensualidad, servicios y revenue share.</span>
+            <span class="mini-progress"><i style="width: 68%"></i></span>
+          </div>
+          <div class="hero-stat">
+            <strong>1</strong>
+            <span>Promesa central: invertir más cerca del momento de compra.</span>
+            <span class="mini-progress"><i style="width: 92%"></i></span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <section class="section" id="deck">
+        <div class="section-head">
+          <p class="kicker">Slide deck navegable</p>
+          <h2>La historia de Connectbuy en cinco láminas.</h2>
+          <p class="lead">Una lectura rápida para entender el problema, la solución y el potencial de crecimiento sin tecnicismos.</p>
+        </div>
+        <div class="deck">
+          <div class="deck-track" aria-label="Presentación horizontal">
+            <article class="slide" id="slide-1">
+              <div>
+                <span class="slide-count">Lámina 1</span>
+                <h3>Las marcas necesitan vender, no solo aparecer.</h3>
+                <p>El presupuesto publicitario se mueve hacia canales donde se pueda ver mejor qué inversión termina en una compra real.</p>
+              </div>
+              <div class="progress-card card">
+                <div class="progress-row">
+                  <div class="progress-meta"><strong>Visibilidad de ventas</strong><span>35%</span></div>
+                  <div class="bar"><i style="width: 35%"></i></div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-meta"><strong>Presión por retorno</strong><span>82%</span></div>
+                  <div class="bar"><i style="width: 82%"></i></div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-meta"><strong>Necesidad de datos propios</strong><span>76%</span></div>
+                  <div class="bar"><i style="width: 76%"></i></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide" id="slide-2">
+              <div>
+                <span class="slide-count">Lámina 2</span>
+                <h3>Los comercios tienen audiencias valiosas.</h3>
+                <p>Muchos comercios ya tienen búsquedas, visitas, carritos y compras, pero aún no cuentan con una forma simple de convertir esa atención en ingresos publicitarios.</p>
+              </div>
+              <div class="impact-bars card">
+                <div class="impact-row"><span>Búsqueda</span><div class="bar"><i style="width: 88%"></i></div><span>Alto</span></div>
+                <div class="impact-row"><span>Carrito</span><div class="bar"><i style="width: 80%"></i></div><span>Alto</span></div>
+                <div class="impact-row"><span>Compra</span><div class="bar"><i style="width: 92%"></i></div><span>Clave</span></div>
+                <div class="impact-row"><span>Recurrencia</span><div class="bar"><i style="width: 70%"></i></div><span>Medio</span></div>
+              </div>
+            </article>
+
+            <article class="slide" id="slide-3">
+              <div>
+                <span class="slide-count">Lámina 3</span>
+                <h3>Connectbuy une ambas necesidades.</h3>
+                <p>Las marcas activan campañas cerca del momento de compra. Los comercios monetizan su audiencia. Ambos ven resultados en un tablero claro.</p>
+              </div>
+              <div class="comparison">
+                <div class="compare-card before">
+                  <h3>Antes</h3>
+                  <ul class="compare-list">
+                    <li>Publicidad lejos de la compra.</li>
+                    <li>Resultados difíciles de atribuir.</li>
+                    <li>Datos comerciales desaprovechados.</li>
+                  </ul>
+                </div>
+                <div class="arrow-block">→</div>
+                <div class="compare-card after">
+                  <h3>Con Connectbuy</h3>
+                  <ul class="compare-list">
+                    <li>Campañas dentro de canales de compra.</li>
+                    <li>Ventas y retorno visibles.</li>
+                    <li>Nuevos ingresos para comercios.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide" id="slide-4">
+              <div>
+                <span class="slide-count">Lámina 4</span>
+                <h3>El negocio crece con efecto red.</h3>
+                <p>Más comercios conectados generan más espacios publicitarios. Más espacios atraen más marcas. Más marcas hacen más valiosa la red.</p>
+              </div>
+              <div class="grid-3">
+                <div class="card metric-card">
+                  <span class="trend magenta">Paso 1</span>
+                  <strong class="metric-number">+ comercios</strong>
+                  <span class="metric-label">Aumentan los puntos de contacto con compradores.</span>
+                </div>
+                <div class="card metric-card">
+                  <span class="trend gold">Paso 2</span>
+                  <strong class="metric-number">+ marcas</strong>
+                  <span class="metric-label">Entran anunciantes buscando resultados medibles.</span>
+                </div>
+                <div class="card metric-card">
+                  <span class="trend">Paso 3</span>
+                  <strong class="metric-number">+ ventas</strong>
+                  <span class="metric-label">Crece el volumen de campañas y comisiones.</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide" id="slide-5">
+              <div>
+                <span class="slide-count">Lámina 5</span>
+                <h3>La ronda acelera validación y expansión.</h3>
+                <p>El capital permite convertir pilotos, cerrar integraciones, sumar marcas y demostrar métricas comerciales repetibles.</p>
+              </div>
+              <div class="progress-card card">
+                <div class="progress-row">
+                  <div class="progress-meta"><strong>Producto e integraciones</strong><span>35%</span></div>
+                  <div class="bar"><i style="width: 35%"></i></div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-meta"><strong>Ventas y alianzas</strong><span>30%</span></div>
+                  <div class="bar"><i style="width: 30%"></i></div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-meta"><strong>Equipo clave</strong><span>25%</span></div>
+                  <div class="bar"><i style="width: 25%"></i></div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-meta"><strong>Pilotos y expansión</strong><span>10%</span></div>
+                  <div class="bar"><i style="width: 10%"></i></div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="deck-nav" aria-label="Navegación de láminas">
+            <a href="#slide-1" aria-label="Lámina 1"></a>
+            <a href="#slide-2" aria-label="Lámina 2"></a>
+            <a href="#slide-3" aria-label="Lámina 3"></a>
+            <a href="#slide-4" aria-label="Lámina 4"></a>
+            <a href="#slide-5" aria-label="Lámina 5"></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="oportunidad">
+        <div class="section-head">
+          <p class="kicker">Oportunidad</p>
+          <h2>El mercado se mueve hacia publicidad más cercana a la compra.</h2>
+          <p class="lead">Connectbuy apunta a un espacio donde las marcas quieren invertir mejor y los comercios quieren abrir una nueva línea de ingresos.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card metric-card">
+            <span class="trend">↑ Crecimiento</span>
+            <strong class="metric-number">Retail</strong>
+            <span class="metric-label">Los comercios digitales se convierten en nuevos medios publicitarios.</span>
+          </article>
+          <article class="card metric-card">
+            <span class="trend magenta">↑ Precisión</span>
+            <strong class="metric-number">Data</strong>
+            <span class="metric-label">Las decisiones se apoyan en señales propias de búsqueda y compra.</span>
+          </article>
+          <article class="card metric-card">
+            <span class="trend gold">↑ Retorno</span>
+            <strong class="metric-number">ROAS</strong>
+            <span class="metric-label">La inversión se evalúa por ventas, no solo por alcance.</span>
+          </article>
+          <article class="card metric-card">
+            <span class="trend">↑ Red</span>
+            <strong class="metric-number">Escala</strong>
+            <span class="metric-label">Más comercios conectados aumentan el inventario disponible.</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="problema">
+        <div class="section-head">
+          <p class="kicker">Problema</p>
+          <h2>Hoy existe una brecha entre inversión publicitaria y ventas reales.</h2>
+        </div>
+        <div class="comparison">
+          <div class="compare-card before">
+            <h3>Lo que viven las marcas</h3>
+            <ul class="compare-list">
+              <li>Poca claridad sobre qué campañas generan ventas.</li>
+              <li>Audiencias amplias, pero no siempre listas para comprar.</li>
+              <li>Dependencia de plataformas cerradas.</li>
+            </ul>
+          </div>
+          <div class="arrow-block">→</div>
+          <div class="compare-card after">
+            <h3>Lo que tienen los comercios</h3>
+            <ul class="compare-list">
+              <li>Tráfico con intención de compra.</li>
+              <li>Datos de búsqueda, carrito y compra.</li>
+              <li>Una oportunidad de monetización todavía subutilizada.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="solucion">
+        <div class="section-head">
+          <p class="kicker">Solución</p>
+          <h2>Connectbuy transforma canales de compra en espacios publicitarios medibles.</h2>
+          <p class="lead">La plataforma permite campañas simples de activar, fáciles de entender y conectadas con resultados comerciales.</p>
+        </div>
+        <div class="grid-2">
+          <ul class="check-list">
+            <li><span class="check-icon">✓</span><span>Crear campañas en puntos donde el comprador ya está evaluando una compra.</span></li>
+            <li><span class="check-icon">✓</span><span>Elegir audiencias por categoría, búsqueda, carrito, compra o recurrencia.</span></li>
+            <li><span class="check-icon">✓</span><span>Ver resultados claros: clics, compras, ventas atribuidas y retorno.</span></li>
+          </ul>
+          <ul class="check-list">
+            <li><span class="check-icon">✓</span><span>Ayudar a comercios y marketplaces a crear una nueva fuente de ingresos.</span></li>
+            <li><span class="check-icon">✓</span><span>Dar a las marcas una alternativa más directa y cercana al comprador.</span></li>
+            <li><span class="check-icon">✓</span><span>Construir una red que aumenta su valor con cada nuevo comercio conectado.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="producto">
+        <div class="section-head">
+          <p class="kicker">Producto</p>
+          <h2>Cuatro módulos explicados en lenguaje de negocio.</h2>
+        </div>
+        <div class="tabs">
+          <div class="tab-buttons" role="tablist" aria-label="Módulos de producto">
+            <button class="tab-button" role="tab" aria-selected="true" aria-controls="tab-marcas" id="btn-marcas">Marcas</button>
+            <button class="tab-button" role="tab" aria-selected="false" aria-controls="tab-comercios" id="btn-comercios">Comercios</button>
+            <button class="tab-button" role="tab" aria-selected="false" aria-controls="tab-audiencias" id="btn-audiencias">Audiencias</button>
+            <button class="tab-button" role="tab" aria-selected="false" aria-controls="tab-resultados" id="btn-resultados">Resultados</button>
+          </div>
+          <div class="tab-panel active" role="tabpanel" id="tab-marcas" aria-labelledby="btn-marcas">
+            <h3>Panel para marcas</h3>
+            <p>Permite crear campañas, definir presupuesto, escoger categorías y entender qué inversión genera más ventas.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tab-comercios" aria-labelledby="btn-comercios">
+            <h3>Panel para comercios</h3>
+            <p>Permite ofrecer espacios publicitarios, definir reglas comerciales y generar ingresos adicionales sin perder control de la experiencia.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tab-audiencias" aria-labelledby="btn-audiencias">
+            <h3>Audiencias de compra</h3>
+            <p>Agrupa señales simples de entender: búsquedas, visitas a categorías, carrito, compras pasadas y frecuencia.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tab-resultados" aria-labelledby="btn-resultados">
+            <h3>Medición de resultados</h3>
+            <p>Muestra qué campañas impulsan clics, órdenes, ventas y retorno, con reportes pensados para tomar decisiones rápidas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="crecimiento">
+        <div class="section-head">
+          <p class="kicker">Crecimiento</p>
+          <h2>Ruta comercial en cuatro etapas.</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-step">
+            <strong>1. Comercios ancla</strong>
+            <span>Sumar retailers, marketplaces o apps con tráfico comercial relevante.</span>
+          </div>
+          <div class="timeline-step">
+            <strong>2. Marcas por categoría</strong>
+            <span>Activar anunciantes interesados en ventas medibles y presencia cercana al comprador.</span>
+          </div>
+          <div class="timeline-step">
+            <strong>3. Casos de éxito</strong>
+            <span>Demostrar resultados por vertical: consumo masivo, belleza, farmacia, hogar y servicios.</span>
+          </div>
+          <div class="timeline-step">
+            <strong>4. Expansión de red</strong>
+            <span>Más comercios atraen más marcas; más marcas aumentan el valor para comercios.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="modelo">
+        <div class="section-head">
+          <p class="kicker">Modelo de negocio</p>
+          <h2>Cuatro fuentes de ingreso posibles.</h2>
+        </div>
+        <div class="grid-4">
+          <article class="card metric-card">
+            <span class="trend magenta">Principal</span>
+            <strong class="metric-number">%</strong>
+            <span class="metric-label">Comisión sobre inversión publicitaria gestionada.</span>
+          </article>
+          <article class="card metric-card">
+            <span class="trend">Recurrente</span>
+            <strong class="metric-number">$</strong>
+            <span class="metric-label">Mensualidad por uso de la plataforma.</span>
+          </article>
+          <article class="card metric-card">
+            <span class="trend gold">Enterprise</span>
+            <strong class="metric-number">+</strong>
+            <span class="metric-label">Acompañamiento para cuentas estratégicas.</span>
+          </article>
+          <article class="card metric-card">
+            <span class="trend">Alianza</span>
+            <strong class="metric-number">↔</strong>
+            <span class="metric-label">Participación con partners sobre ingresos generados.</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="metricas">
+        <div class="section-head">
+          <p class="kicker">Métricas</p>
+          <h2>Campos clave para completar antes de compartir.</h2>
+          <p class="lead">La estructura ya está lista para que los datos reales eleven la credibilidad de la presentación.</p>
+        </div>
+        <div class="visual-table" role="table" aria-label="Métricas por completar">
+          <div class="table-row" role="row">
+            <strong>Estado del proyecto</strong>
+            <span>Idea validada, MVP, piloto, producto en operación o primeros clientes.</span>
+            <span class="pill">Por definir</span>
+          </div>
+          <div class="table-row" role="row">
+            <strong>Comercios en conversación</strong>
+            <span>Cantidad de retailers, marketplaces o apps con potencial de integración.</span>
+            <div class="bar" aria-label="Barra de avance"><i style="width: 30%"></i></div>
+          </div>
+          <div class="table-row" role="row">
+            <strong>Marcas interesadas</strong>
+            <span>Cantidad de marcas o agencias con interés comercial o pilotos activos.</span>
+            <div class="bar" aria-label="Barra de avance"><i style="width: 25%"></i></div>
+          </div>
+          <div class="table-row" role="row">
+            <strong>Tráfico o ventas conectables</strong>
+            <span>Volumen potencial disponible para campañas y medición.</span>
+            <div class="bar" aria-label="Barra de avance"><i style="width: 45%"></i></div>
+          </div>
+          <div class="table-row" role="row">
+            <strong>Retorno observado</strong>
+            <span>ROAS, conversión o mejora de ventas durante pilotos.</span>
+            <span class="pill">Dato real</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="fondos">
+        <div class="section-head">
+          <p class="kicker">Uso de fondos</p>
+          <h2>Destino sugerido del capital.</h2>
+          <p class="lead">Distribución visual de referencia para convertir la oportunidad en validación comercial y expansión.</p>
+        </div>
+        <div class="grid-2">
+          <div class="progress-card card">
+            <div class="progress-row">
+              <div class="progress-meta"><strong>Producto e integraciones</strong><span>35%</span></div>
+              <div class="bar"><i style="width: 35%"></i></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-meta"><strong>Ventas y generación de demanda</strong><span>30%</span></div>
+              <div class="bar"><i style="width: 30%"></i></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-meta"><strong>Equipo clave</strong><span>25%</span></div>
+              <div class="bar"><i style="width: 25%"></i></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-meta"><strong>Pilotos y expansión</strong><span>10%</span></div>
+              <div class="bar"><i style="width: 10%"></i></div>
+            </div>
+          </div>
+          <ul class="check-list">
+            <li><span class="check-icon">✓</span><span>Mejorar la plataforma para operar campañas con menos esfuerzo manual.</span></li>
+            <li><span class="check-icon">✓</span><span>Conectar comercios, catálogos, ventas y reportes.</span></li>
+            <li><span class="check-icon">✓</span><span>Sumar marcas, cerrar pilotos y convertirlos en casos de éxito.</span></li>
+            <li><span class="check-icon">✓</span><span>Contratar talento clave en producto, ventas y atención a clientes.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="tesis">
+        <div class="thesis">
+          <div class="thesis-main">
+            <p class="kicker" style="color: rgba(255,255,255,0.68);">Tesis de inversión</p>
+            <h2>Connectbuy puede convertirse en la capa comercial que une medios, datos y ventas.</h2>
+            <p>
+              La compañía combina tres fuerzas: comercios con audiencias valiosas, marcas que necesitan vender mejor y una medición más cercana a la compra. Si logra conectar una red inicial de comercios y marcas, puede crecer con ingresos recurrentes y comisiones por campañas.
+            </p>
+          </div>
+          <div class="card progress-card">
+            <h3>Señales a validar</h3>
+            <div class="progress-row">
+              <div class="progress-meta"><span>Interés de comercios</span><strong>Clave</strong></div>
+              <div class="bar"><i style="width: 80%"></i></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-meta"><span>Interés de marcas</span><strong>Clave</strong></div>
+              <div class="bar"><i style="width: 76%"></i></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-meta"><span>Ventas atribuibles</span><strong>Crítico</strong></div>
+              <div class="bar"><i style="width: 88%"></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contacto">
+        <div class="contact">
+          <p class="kicker">Contacto</p>
+          <h2>Connectbuy</h2>
+          <div class="contact-row"><span>Fundador/a</span><strong>[nombre]</strong></div>
+          <div class="contact-row"><span>Email</span><strong>[correo]</strong></div>
+          <div class="contact-row"><span>Teléfono / WhatsApp</span><strong>[número]</strong></div>
+          <div class="contact-row"><span>Sitio web / demo</span><strong>[link]</strong></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Connectbuy · Onepager visual para inversionistas
+  </footer>
+
+  <script>
+    const logoCandidates = [
+      "imagen%20y%20marca/logo/logo%20magenta%20fondo%20blanco.png",
+      "imagen%20y%20marca/logo/logo-magenta-fondo-blanco.png",
+      "imagen%20y%20marca/logo/connectbuy-logo.png",
+      "imagen%20y%20marca/logo/logo.png",
+      "imagen%20y%20marca/Logo/logo%20magenta%20fondo%20blanco.png",
+      "imagen%20y%20marca/Logo/logo.png",
+      "imagen%20y%20marca/connectbuy-logo.png"
+    ];
+
+    const logo = document.getElementById("brandLogo");
+    const fallback = document.getElementById("brandFallback");
+    let logoIndex = 0;
+
+    function tryLogo() {
+      if (logoIndex >= logoCandidates.length) return;
+      logo.src = logoCandidates[logoIndex];
+      logoIndex += 1;
+    }
+
+    logo.addEventListener("load", () => {
+      logo.style.display = "block";
+      fallback.style.display = "none";
+    });
+
+    logo.addEventListener("error", tryLogo);
+    tryLogo();
+
+    const tabButtons = document.querySelectorAll(".tab-button");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.getAttribute("aria-controls");
+        tabButtons.forEach((item) => item.setAttribute("aria-selected", "false"));
+        tabPanels.forEach((panel) => panel.classList.remove("active"));
+        button.setAttribute("aria-selected", "true");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
